@@ -89,7 +89,7 @@
               filterRows();
             "
           ></q-btn>
-          총 {{ filteredRows.length }}개의 장소
+          총 {{ filteredRows.length }}개의 결과
         </div>
         <div>
           <q-btn
@@ -119,7 +119,15 @@
           <thead>
             <th>북마크</th>
             <template
-              v-if="selected_menuItem.label != '키즈문화'"
+              v-if="selected_menuItem.label == '보드게임'"
+              v-for="(header, index) in headers"
+            >
+              <th v-if="index != 4" scope="col">
+                {{ header }}
+              </th>
+            </template>
+            <template
+              v-else-if="selected_menuItem.label != '키즈문화'"
               v-for="(header, index) in headers"
             >
               <th v-if="index != 7" scope="col">
@@ -204,9 +212,9 @@ export default {
       filteredRows: [],
       menuList: [
         {
-          color: "yellow-10",
-          icon: "child_care",
-          label: "키즈문화",
+          color: "blue-grey-14",
+          icon: "games",
+          label: "보드게임",
           separator: false,
         },
         {
@@ -222,15 +230,15 @@ export default {
           separator: false,
         },
         {
-          color: "green-14",
-          icon: "forest",
-          label: "유아숲",
+          color: "yellow-10",
+          icon: "child_care",
+          label: "키즈문화",
           separator: false,
         },
         {
-          color: "blue-14",
-          icon: "sports_martial_arts",
-          label: "예체능(예정)",
+          color: "green-14",
+          icon: "forest",
+          label: "유아숲",
           separator: false,
         },
       ],

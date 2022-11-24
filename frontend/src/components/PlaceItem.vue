@@ -24,6 +24,17 @@ const active = ref(false);
       >
         {{ `${row[0]}` }}
       </a>
+      <template v-else-if="label == '보드게임'">
+        <a
+          v-if="row[0] && row[4]"
+          class="text-blue-400"
+          :href="row[4]"
+          target="_blank"
+        >
+          {{ `${row[0]}` }}
+        </a>
+        <span v-else> {{ row[0] }} </span>
+      </template>
       <span v-else> {{ `(${row[0]})${row[1]}` }} </span>
     </td>
     <template v-if="label == '키즈문화'">
@@ -36,6 +47,15 @@ const active = ref(false);
         v-for="(el, index) in row"
       >
         {{ row[index] ? row[index] : "-" }}
+      </td>
+    </template>
+    <template v-else-if="label == '보드게임'">
+      <td
+        v-show="index > 0 && index != 4"
+        :data-label="headers[index]"
+        v-for="(el, index) in row"
+      >
+        {{ row[index] }}
       </td>
     </template>
     <template v-else>
@@ -70,6 +90,19 @@ const active = ref(false);
       </td>
       <template v-for="(header, index) in headers">
         <td v-if="index != 0 && index != 5" :data-label="header">
+          {{ row[index] }}
+        </td>
+      </template>
+    </template>
+    <template v-else-if="label == '보드게임'">
+      <td :data-label="headers[0]">
+        <a v-if="row[4]" :href="row[4]" target="_blank">
+          {{ row[0] }}
+        </a>
+        <span v-else>{{ row[0] }}</span>
+      </td>
+      <template v-for="(header, index) in headers">
+        <td v-if="index != 0 && index != 4" :data-label="header">
           {{ row[index] }}
         </td>
       </template>
