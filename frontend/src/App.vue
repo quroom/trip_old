@@ -11,12 +11,13 @@
         <q-space />
 
         <q-input
-          v-model="searchText"
+          ref="mainfilterRef"
+          :model-value="searchText"
           bg-color="grey"
           dark
           dense
           standout
-          @keypress.enter.prevent="filterRows()"
+          debounce="200"
         >
           <template #append>
             <q-icon v-if="searchText === ''" name="search" />
@@ -24,10 +25,7 @@
               v-else
               name="clear"
               class="cursor-pointer"
-              @click="
-                searchText = '';
-                filterRows();
-              "
+              @click="searchText = ''"
             />
           </template>
         </q-input>
@@ -69,8 +67,10 @@
         </q-list>
       </q-scroll-area>
     </q-drawer>
-
-    <q-page-container>
+    <q-page-container v-if="selected_menuItem.label == '문화강좌'">
+      <ItemList :filter="searchText"></ItemList>
+    </q-page-container>
+    <q-page-container v-else>
       <div class="row justify-between">
         <div class="q-my-auto text-xs">
           <q-btn
@@ -182,12 +182,14 @@
   </q-layout>
 </template>
 <script>
+import ItemList from './views/ItemList.vue';
 import PlaceItem from './components/PlaceItem.vue';
 
 export default {
   name: 'App',
   components: {
     PlaceItem,
+    ItemList,
   },
   data() {
     return {
@@ -196,6 +198,12 @@ export default {
       bookmark_places: {},
       filteredRows: [],
       menuList: [
+        {
+          color: 'yellow-10',
+          icon: 'child_care',
+          label: '문화강좌',
+          separator: false,
+        },
         {
           color: 'blue-grey-14',
           icon: 'games',
@@ -250,34 +258,54 @@ export default {
       } else {
         return !Object.values(this.bookmark_places).some((v) => v != false);
       }
-      // return ;
+    },
+  },
+  watch: {
+    searchText() {
+      this.filterRows();
     },
   },
   async created() {
     this.selected_menuItem = this.menuList[0];
-    const values = await this.axios
-      .get(
-        `https://sheets.googleapis.com/v4/spreadsheets/1Sru_57UKdy8QfjD8brkR3rs8CCPC64SIwr2_g61CWCw/values/${this.selected_menuItem.label}/?key=AIzaSyCh7rOV5pXSosUvdwENtockIf0H9XAGCyY`,
-      )
-      .then((response) => {
-        return response.data.values;
-      });
-    this.headers = values[0];
-    this.rows = values.slice(1);
-    this.filteredRows = this.rows;
-    if (
-      localStorage['kirang__bookmark_places_' + this.selected_menuItem.label]
-    ) {
-      const bookmark_json = JSON.parse(
-        localStorage['kirang__bookmark_places_' + this.selected_menuItem.label],
-      );
-      this.bookmark_places = Object.entries(bookmark_json).filter((el) => {
-        if (el[1] == true) {
-          return `{${el[0]}:${el[1]}`;
-        }
-      });
+    if (this.selected_menuItem.label != '문화강좌') {
+      const values = await this.axios
+        .get(
+          `https://sheets.googleapis.com/v4/spreadsheets/1Sru_57UKdy8QfjD8brkR3rs8CCPC64SIwr2_g61CWCw/values/${this.selected_menuItem.label}/?key=AIzaSyCh7rOV5pXSosUvdwENtockIf0H9XAGCyY`,
+        )
+        .then((response) => {
+          return response.data.values;
+        });
+      this.headers = values[0];
+      this.rows = values.slice(1);
+      this.filteredRows = this.rows;
+      if (
+        localStorage['kirang__bookmark_places_' + this.selected_menuItem.label]
+      ) {
+        const bookmark_json = JSON.parse(
+          localStorage[
+            'kirang__bookmark_places_' + this.selected_menuItem.label
+          ],
+        );
+        this.bookmark_places = Object.entries(bookmark_json).filter((el) => {
+          if (el[1] == true) {
+            return `{${el[0]}:${el[1]}`;
+          }
+        });
+      }
+      this.bookmark_places = Object.fromEntries(this.bookmark_places);
     }
-    this.bookmark_places = Object.fromEntries(this.bookmark_places);
+    let timer;
+    this.$nextTick(() => {
+      const el = this.$refs.mainfilterRef.getNativeElement();
+      el.addEventListener('input', (e) => {
+        if (timer) {
+          clearTimeout(timer);
+        }
+        timer = setTimeout(() => {
+          this.searchText = e.target.value;
+        }, 50);
+      });
+    });
   },
   methods: {
     async retrieveValues(menuItem) {
@@ -294,6 +322,9 @@ export default {
         );
       } else {
         this.bookmark_places = {};
+      }
+      if (menuItem.label == '문화강좌') {
+        return;
       }
       const url = `https://sheets.googleapis.com/v4/spreadsheets/1Sru_57UKdy8QfjD8brkR3rs8CCPC64SIwr2_g61CWCw/values/${this.selected_menuItem.label}/?key=AIzaSyCh7rOV5pXSosUvdwENtockIf0H9XAGCyY`;
 

@@ -1,6 +1,6 @@
 <script setup>
-import { ref } from "vue";
-const props = defineProps(["row", "headers", "label", "isMobile"]);
+import { ref } from 'vue';
+const props = defineProps(['row', 'headers', 'label', 'isMobile']);
 const active = ref(false);
 </script>
 
@@ -42,40 +42,40 @@ const active = ref(false);
         {{ row[1] }}
       </td>
       <td
+        v-for="(el, index) in row"
         v-show="index > 1 && index != 5"
         :data-label="headers[index]"
-        v-for="(el, index) in row"
       >
-        {{ row[index] ? row[index] : "-" }}
+        {{ row[index] ? row[index] : '-' }}
       </td>
     </template>
     <template v-else-if="label == '보드게임'">
       <td
+        v-for="(el, index) in row"
         v-show="index > 0 && index != 4"
         :data-label="headers[index]"
-        v-for="(el, index) in row"
       >
         {{ row[index] }}
       </td>
     </template>
     <template v-else>
       <td>
-        {{ row[2] ? row[2] : "-" }}
+        {{ row[2] ? row[2] : '-' }}
       </td>
       <td
+        v-for="(el, index) in row"
         v-show="index > 2 && active && index != 7"
         :data-label="headers[index]"
-        v-for="(el, index) in row"
       >
-        {{ row[index] ? row[index] : "-" }}
+        {{ row[index] ? row[index] : '-' }}
       </td>
       <a
         v-if="label != '유아숲' && row.length > 2"
         href="#"
         @click="active = !active"
       >
-        <div class="down-Arrow text-center" v-show="!active">&#9660;</div>
-        <div class="up-Arrow text-center" v-show="active">&#9650;</div>
+        <div v-show="!active" class="down-Arrow text-center">&#9660;</div>
+        <div v-show="active" class="up-Arrow text-center">&#9650;</div>
       </a>
     </template>
   </template>
