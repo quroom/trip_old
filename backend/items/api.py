@@ -34,5 +34,5 @@ class LibraryCultureItemSchema(ModelSchema):
 @paginate(PageNumberPagination, page_size=5)
 def list_events(request):
     return LibraryCultureItem.objects.exclude(status__icontains="접수마감").exclude(
-        course_start_date__lte=timezone.now()
+        course_end_date__lt=timezone.now()
     )
