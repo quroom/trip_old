@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import List
 
+from django.utils import timezone
 from ninja import ModelSchema, Router
 from ninja.pagination import PageNumberPagination, paginate
 
@@ -32,5 +33,6 @@ class LibraryCultureItemSchema(ModelSchema):
 @router.get("/", response=List[LibraryCultureItemSchema])
 @paginate(PageNumberPagination, page_size=5)
 def list_events(request):
-    return LibraryCultureItem.objects.all()
-    # return LibraryCultureItem.objects.exclude(status__icontains="접수마감")
+    return LibraryCultureItem.objects.exclude(status__icontains="접수마감").exclude(
+        course_start_date__lte=timezone.now()
+    )

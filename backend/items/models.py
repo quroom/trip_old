@@ -37,6 +37,7 @@ class LibraryItem(Item):
 # 도서관문화정보(문화교육 많음), 과학관/아문당 문화교육. 행사,
 # 가볼만한곳, 문화시설, 맛집, 유아숲, 보드게임정보, 키즈카페, 예체능학원/교습소 정보, 보드게임카페
 class LibraryCultureItem(models.Model):
+    updated_at = models.DateTimeField(auto_now=False)
     item = models.ForeignKey(LibraryItem, on_delete=models.CASCADE)
     title = models.CharField(max_length=50)
     # detail_place = models.CharField(max_length=50)

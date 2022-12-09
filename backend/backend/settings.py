@@ -35,14 +35,22 @@ DEBUG = env("DEBUG")
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = env("SECRET_KEY")
 
-
-ALLOWED_HOSTS = [
-    "124.63.4.136",
-    "43.200.44.34",
-    "43.201.56.128",
-    "52.78.207.39",
-    "localhost",
-]
+if not DEBUG:
+    ALLOWED_HOSTS = [
+        # My window pc ip
+        "124.63.4.136",
+        # Previous server ip
+        "43.200.44.34",
+        # new product server ip
+        "43.201.56.128",
+        # Crawling server ip
+        "52.78.207.39",
+        "localhost",
+    ]
+else:
+    ALLOWED_HOSTS = [
+        "*",
+    ]
 
 # Application definition
 

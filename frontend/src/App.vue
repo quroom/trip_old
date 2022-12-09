@@ -5,7 +5,7 @@
     style="height: 100vh"
     class="shadow-2 rounded-borders"
   >
-    <q-header reveal elevated class="bg-primary">
+    <q-header class="bg-primary">
       <q-toolbar>
         <q-btn flat round dense icon="menu" @click="drawer = !drawer" />
         <q-space />
@@ -67,7 +67,7 @@
         </q-list>
       </q-scroll-area>
     </q-drawer>
-    <q-page-container v-if="selected_menuItem.label == '문화강좌'">
+    <q-page-container v-if="selected_menuItem.label == '도서관강좌'">
       <ItemList :filter="searchText"></ItemList>
     </q-page-container>
     <q-page-container v-else>
@@ -201,7 +201,7 @@ export default {
         {
           color: 'yellow-10',
           icon: 'child_care',
-          label: '문화강좌',
+          label: '도서관강좌',
           separator: false,
         },
         {
@@ -323,7 +323,7 @@ export default {
       } else {
         this.bookmark_places = {};
       }
-      if (menuItem.label == '문화강좌') {
+      if (menuItem.label == '도서관강좌') {
         return;
       }
       const url = `https://sheets.googleapis.com/v4/spreadsheets/1Sru_57UKdy8QfjD8brkR3rs8CCPC64SIwr2_g61CWCw/values/${this.selected_menuItem.label}/?key=AIzaSyCh7rOV5pXSosUvdwENtockIf0H9XAGCyY`;

@@ -13,10 +13,12 @@ export default {
         {
           label: '도서관명',
           field: 'item_name',
+          link: 'item_link',
         },
         {
           label: '제목',
           field: 'title',
+          link: 'link',
         },
         {
           label: '시작일 ~ 종료일',
@@ -101,26 +103,52 @@ export default {
       <q-table
         :rows-per-page-options="[0]"
         grid
-        title="문화강좌"
         :rows="items"
         :columns="columns"
         row-key="id"
         :filter="filter"
       >
-        <!-- <template #top-right>
-          <q-input
-            ref="filterRef"
-            :model-value="filter"
-            borderless
-            dense
-            debounce="100"
-            placeholder="Search"
-          >
-            <template #append>
-              <q-icon name="search"></q-icon>
-            </template>
-          </q-input>
-        </template> -->
+        <template #item="props">
+          <div class="q-table__grid-item col-xs-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="q-table__grid-item-card q-table__card">
+              <div class="q-table__grid-item-row text-right">
+                수정일:
+                {{
+                  new Date(props.row.updated_at).toLocaleString('ko', {
+                    hour12: false,
+                    dateStyle: 'short',
+                    timeStyle: 'short',
+                  })
+                }}
+              </div>
+              <div
+                v-for="col in props.cols"
+                :key="col.field"
+                class="q-table__grid-item-row"
+              >
+                <div class="q-table__grid-item-title">{{ col.label }}</div>
+                <div
+                  v-if="col.field == 'status'"
+                  :class="`q-table__grid-item-value ${
+                    col.value != '접수마감' ? 'text-red-5' : ''
+                  }`"
+                >
+                  {{ col.value }}
+                </div>
+                <template v-else-if="col.link">
+                  <div class="q-table__grid-item-value">
+                    <a :href="props.row[col.link]" target="_blank">{{
+                      col.value
+                    }}</a>
+                  </div>
+                </template>
+                <div v-else class="q-table__grid-item-value">
+                  {{ col.value }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
       </q-table>
       <template #loading>
         <div class="row justify-center q-my-md">
