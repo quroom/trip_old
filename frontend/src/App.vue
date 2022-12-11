@@ -267,7 +267,7 @@ export default {
   },
   async created() {
     this.selected_menuItem = this.menuList[0];
-    if (this.selected_menuItem.label != '문화강좌') {
+    if (this.selected_menuItem.label != '도서관강좌') {
       const values = await this.axios
         .get(
           `https://sheets.googleapis.com/v4/spreadsheets/1Sru_57UKdy8QfjD8brkR3rs8CCPC64SIwr2_g61CWCw/values/${this.selected_menuItem.label}/?key=AIzaSyCh7rOV5pXSosUvdwENtockIf0H9XAGCyY`,
