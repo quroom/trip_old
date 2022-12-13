@@ -46,6 +46,7 @@
         <q-list>
           <template v-for="(menuItem, index) in menuList" :key="index">
             <q-item
+              v-if="!menuItem.disabled"
               class="q-pa-none q-my-lg"
               clickable
               v-ripple
@@ -67,6 +68,25 @@
               :key="'sep' + index"
               v-if="menuItem.separator"
             ></q-separator>
+            <div class="q-my-sm">
+              <q-item-section
+                v-if="menuItem.disabled"
+                size="sm"
+                top
+                class="text-caption"
+              >
+                <q-icon
+                  :color="menuItem.color"
+                  class="q-mx-auto"
+                  size="sm"
+                  :name="menuItem.icon"
+                ></q-icon>
+                <div
+                  v-html="menuItem.label"
+                  class="q-mx-auto text-center"
+                ></div>
+              </q-item-section>
+            </div>
           </template>
           <q-separator key="seperator"></q-separator>
         </q-list>
@@ -212,15 +232,15 @@ export default {
       filteredRows: [],
       menuList: [
         {
-          color: "blue-grey-14",
-          icon: "games",
-          label: "보드게임",
-          separator: false,
-        },
-        {
           color: "green-14",
           icon: "place",
           label: "호남아이랑",
+          separator: false,
+        },
+        {
+          color: "blue-grey-14",
+          icon: "games",
+          label: "보드게임",
           separator: false,
         },
         {
@@ -239,6 +259,13 @@ export default {
           color: "green-14",
           icon: "forest",
           label: "유아숲",
+          separator: true,
+        },
+        {
+          color: "grey-14",
+          icon: "local_library",
+          label: "도서관<br/>교육정보<br/>(예정)",
+          disabled: true,
           separator: false,
         },
       ],
