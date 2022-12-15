@@ -67,7 +67,7 @@
         </q-list>
       </q-scroll-area>
     </q-drawer>
-    <q-page-container v-if="selected_menuItem.label == '도서관강좌'">
+    <q-page-container v-if="selected_menuItem.label == '도서관교육'">
       <ItemList :filter="searchText"></ItemList>
     </q-page-container>
     <q-page-container v-else>
@@ -199,21 +199,21 @@ export default {
       filteredRows: [],
       menuList: [
         {
-          color: 'yellow-10',
-          icon: 'child_care',
-          label: '도서관강좌',
-          separator: false,
-        },
-        {
-          color: 'blue-grey-14',
-          icon: 'games',
-          label: '보드게임',
+          color: 'grey-10',
+          icon: 'local_library',
+          label: '도서관교육',
           separator: false,
         },
         {
           color: 'green-14',
           icon: 'place',
           label: '호남아이랑',
+          separator: false,
+        },
+        {
+          color: 'blue-grey-14',
+          icon: 'games',
+          label: '보드게임',
           separator: false,
         },
         {
@@ -267,7 +267,7 @@ export default {
   },
   async created() {
     this.selected_menuItem = this.menuList[0];
-    if (this.selected_menuItem.label != '도서관강좌') {
+    if (this.selected_menuItem.label != '도서관교육') {
       const values = await this.axios
         .get(
           `https://sheets.googleapis.com/v4/spreadsheets/1Sru_57UKdy8QfjD8brkR3rs8CCPC64SIwr2_g61CWCw/values/${this.selected_menuItem.label}/?key=AIzaSyCh7rOV5pXSosUvdwENtockIf0H9XAGCyY`,
@@ -323,7 +323,7 @@ export default {
       } else {
         this.bookmark_places = {};
       }
-      if (menuItem.label == '도서관강좌') {
+      if (menuItem.label == '도서관교육') {
         return;
       }
       const url = `https://sheets.googleapis.com/v4/spreadsheets/1Sru_57UKdy8QfjD8brkR3rs8CCPC64SIwr2_g61CWCw/values/${this.selected_menuItem.label}/?key=AIzaSyCh7rOV5pXSosUvdwENtockIf0H9XAGCyY`;
