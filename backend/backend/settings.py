@@ -159,6 +159,7 @@ X_FRAME_OPTIONS = "SAMEORIGIN"
 
 STATIC_URL = "static/"
 
+DJANGO_VITE_DEV_SERVER_HOST = env("VITE_DEV_SERVER_HOST", default="localhost")
 # Where ViteJS assets are built.
 DJANGO_VITE_ASSETS_PATH = PROJECT_ROOT / "frontend" / "dist"
 
