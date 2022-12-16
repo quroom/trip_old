@@ -111,22 +111,25 @@ export default {
         <template #item="props">
           <div class="q-table__grid-item col-xs-12 col-sm-6 col-md-4 col-lg-3">
             <div class="q-table__grid-item-card q-table__card">
-              <div class="q-table__grid-item-row text-right">
-                수정일:
-                {{
-                  new Date(props.row.updated_at).toLocaleString('ko', {
-                    hour12: false,
-                    dateStyle: 'short',
-                    timeStyle: 'short',
-                  })
-                }}
-              </div>
               <div
-                v-for="col in props.cols"
+                v-for="(col, index) in props.cols"
                 :key="col.field"
                 class="q-table__grid-item-row"
               >
-                <div class="q-table__grid-item-title">{{ col.label }}</div>
+                <div class="q-table__grid-item-title row justify-between">
+                  <div>
+                    {{ col.label }}
+                  </div>
+                  <div v-if="index == 0">
+                    업데이트:
+                    {{
+                      new Date(props.row.updated_at).toLocaleString('ko', {
+                        hour12: false,
+                        dateStyle: 'short',
+                      })
+                    }}
+                  </div>
+                </div>
                 <div
                   v-if="col.field == 'status'"
                   :class="`q-table__grid-item-value ${

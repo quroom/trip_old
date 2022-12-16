@@ -24,14 +24,21 @@ class Item(models.Model):
     category = models.PositiveSmallIntegerField(choices=ItemCategory.choices)
     name = models.CharField(max_length=50)
 
+    class Meta:
+        abstract = True
+
 
 # 무등 / 산수
 # 일곡 / 운암 / 중흥
 # 도서관문화정보
 class LibraryItem(Item):
     # 도서관 문화정보리스트 링크(크롤링 목록 링크)
-    link = models.URLField(unique=True, max_length=200)
-    pass
+    link = models.URLField(max_length=200)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["name", "link"], name="unique_name_link")
+        ]
 
 
 # 도서관문화정보(문화교육 많음), 과학관/아문당 문화교육. 행사,
