@@ -2,6 +2,7 @@ import datetime
 import os
 import re
 import sys
+from pathlib import Path
 
 import django
 import requests
@@ -11,7 +12,7 @@ from dateutil.parser import parse
 from dateutil.tz import gettz
 from django.core.exceptions import ObjectDoesNotExist
 
-sys.path.append("/home/ubuntu/kids/backend")
+sys.path.append(str(Path(".").absolute() / "backend"))
 # We can use django settings.
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "backend.settings")
 django.setup()
