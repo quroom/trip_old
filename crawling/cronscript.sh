@@ -1,0 +1,1 @@
+(/bin/date && /home/ubuntu/collect_kids_data/venv/bin/python /home/ubuntu/collect_kids_data/collect_data.py) >> /home/ubuntu/crontab.log 2>&1
