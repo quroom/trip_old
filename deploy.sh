@@ -1,0 +1,1 @@
+git pull && cd backend && python manage.py collectstatic --no-input && python manage.py migrate && sudo service gunicorn restart
