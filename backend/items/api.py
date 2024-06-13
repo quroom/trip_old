@@ -33,6 +33,7 @@ class LibraryCultureItemSchema(ModelSchema):
 @router.get("/", response=List[LibraryCultureItemSchema])
 @paginate(PageNumberPagination, page_size=5)
 def list_events(request):
-    return LibraryCultureItem.objects.exclude(status__icontains="접수마감").exclude(
-        course_end_date__lt=timezone.now()
-    )
+    return LibraryCultureItem.objects.all()
+    # return LibraryCultureItem.objects.exclude(status__icontains="접수마감").exclude(
+    #     course_end_date__lt=timezone.now()
+    # )

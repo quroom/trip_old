@@ -44,6 +44,12 @@ class LibraryItem(Item):
 # 도서관문화정보(문화교육 많음), 과학관/아문당 문화교육. 행사,
 # 가볼만한곳, 문화시설, 맛집, 유아숲, 보드게임정보, 키즈카페, 예체능학원/교습소 정보, 보드게임카페
 class LibraryCultureItem(models.Model):
+    class StatusCategory(models.IntegerChoices):
+        END = -1
+        SCHEDULED = 0
+        ACCEPTING = 1
+        WAITING_RECEPTION = 2
+
     updated_at = models.DateTimeField(auto_now=True)
     item = models.ForeignKey(LibraryItem, on_delete=models.CASCADE)
     title = models.CharField(max_length=50)
@@ -61,11 +67,13 @@ class LibraryCultureItem(models.Model):
     waiting_number = models.PositiveSmallIntegerField(null=True)
     current_total_number = models.PositiveSmallIntegerField()
     current_waiting_number = models.PositiveSmallIntegerField(null=True)
-    status = models.CharField(max_length=50)
+    # TODO: Add integer status for ordering.
+    status = models.SmallIntegerField(choices=StatusCategory.choices)
+    # status_char = models.CharField(max_length=50)
     link = models.URLField(unique=True, max_length=200)
 
     class Meta:
-        ordering = ["-course_start_date"]
+        ordering = ["-status"]
 
     @property
     def item_category(self):
