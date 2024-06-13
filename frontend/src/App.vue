@@ -42,6 +42,20 @@
     >
       <q-scroll-area class="fit">
         <q-list>
+          <a href="#subscribe" style="color: inherit; text-decoration: none">
+            <q-item v-ripple class="q-pa-none q-mt-sm" clickable>
+              <q-item-section size="sm" top class="text-caption">
+                <q-icon
+                  color="blue-10"
+                  class="q-mx-auto"
+                  size="sm"
+                  name="add_alert"
+                />
+                <div class="q-mx-auto">구독</div>
+              </q-item-section>
+            </q-item>
+          </a>
+          <q-separator key="seperator" />
           <template v-for="(menuItem, index) in menuList" :key="index">
             <q-item
               v-ripple
@@ -63,7 +77,6 @@
             </q-item>
             <q-separator v-if="menuItem.separator" :key="'sep' + index" />
           </template>
-          <q-separator key="seperator" />
         </q-list>
       </q-scroll-area>
     </q-drawer>
@@ -178,6 +191,21 @@
           </tbody>
         </template>
       </table>
+      <iframe
+        id="subscribe"
+        width="100%"
+        height="400"
+        src="https://e8e49645.sibforms.com/serve/MUIFAB6Bk867wxGIV0wuGdv3GtG105QAZrcnSiS7nG155U2fzrMuLelFRFwdwEE2d3E4k-wXLiNtPU5ypSI2UFKbxBIs8zK2XF1U30Fn77tH08oJ7Tc380v9jrRHKcfgRb0Mp4JoxILlQDNE9hBxmmnyzPy6J7FuCNTse-COzvvqbAunRXQFPV4GMwd6Khdkr_ifGnZxIjqZ--64"
+        frameborder="0"
+        scrolling="auto"
+        allowfullscreen
+        style="
+          display: block;
+          margin-left: auto;
+          margin-right: auto;
+          max-width: 100%;
+        "
+      ></iframe>
     </q-page-container>
   </q-layout>
 </template>
@@ -198,12 +226,12 @@ export default {
       bookmark_places: {},
       filteredRows: [],
       menuList: [
-        {
-          color: 'grey-10',
-          icon: 'local_library',
-          label: '도서관교육',
-          separator: false,
-        },
+        // {
+        //   color: 'grey-10',
+        //   icon: 'local_library',
+        //   label: '도서관교육',
+        //   separator: false,
+        // },
         {
           color: 'green-14',
           icon: 'place',
@@ -440,6 +468,7 @@ table th {
     position: absolute;
     left: 0px;
   }
+
   table {
     border: 0;
     min-width: 100%;
