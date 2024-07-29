@@ -42,24 +42,10 @@
     >
       <q-scroll-area class="fit">
         <q-list>
-          <a href="#subscribe" style="color: inherit; text-decoration: none">
-            <q-item v-ripple class="q-pa-none q-mt-sm" clickable>
-              <q-item-section size="sm" top class="text-caption">
-                <q-icon
-                  color="blue-10"
-                  class="q-mx-auto"
-                  size="sm"
-                  name="add_alert"
-                />
-                <div class="q-mx-auto">구독</div>
-              </q-item-section>
-            </q-item>
-          </a>
-          <q-separator key="seperator" />
           <template v-for="(menuItem, index) in menuList" :key="index">
             <q-item
               v-ripple
-              class="q-pa-none q-my-lg"
+              class="q-pa-none q-py-sm"
               clickable
               @click="retrieveValues(menuItem)"
             >
@@ -77,13 +63,40 @@
             </q-item>
             <q-separator v-if="menuItem.separator" :key="'sep' + index" />
           </template>
+          <q-separator key="seperator" />
+          <q-item v-ripple class="q-pa-none q-py-sm" clickable>
+            <q-item-section
+              size="sm"
+              top
+              class="text-caption"
+              @click="selected_menuItem = 'addhome'"
+            >
+              <q-icon
+                color="blue-10"
+                class="q-mx-auto"
+                size="sm"
+                name="add_home"
+              />
+              <div class="q-mx-auto">홈화면 추가</div>
+            </q-item-section>
+          </q-item>
+          <q-separator key="seperator" />
+          <q-item
+            v-ripple
+            class="q-pa-none q-py-sm"
+            clickable
+            @click="showMessenger()"
+          >
+            <!-- Make code for 문의하기 -->
+            <q-item-section size="sm" top class="text-caption">
+              <q-icon color="purple" class="q-mx-auto" size="sm" name="help" />
+              <div class="q-mx-auto">제보</div>
+            </q-item-section>
+          </q-item>
         </q-list>
       </q-scroll-area>
     </q-drawer>
-    <q-page-container v-if="selected_menuItem.label == '도서관교육'">
-      <ItemList :filter="searchText"></ItemList>
-    </q-page-container>
-    <q-page-container v-else>
+    <q-page-container v-if="selected_menuItem != 'addhome'" class="q-pb-xl">
       <div class="row justify-between">
         <div class="q-my-auto text-xs">
           <q-btn
@@ -124,10 +137,9 @@
       >
         검색결과가 없습니다.
       </div>
-      <table>
+      <table id="table">
         <template v-if="selected_menuItem.label">
           <thead>
-            <th>북마크</th>
             <template v-if="selected_menuItem.label == '보드게임'">
               <template v-for="(header, index) in headers">
                 <th v-if="index != 4" :key="index" scope="col">
@@ -139,12 +151,12 @@
               v-for="(header, index) in headers"
               v-else-if="selected_menuItem.label != '키즈문화'"
             >
-              <th v-if="index != 7" :key="index" scope="col">
+              <th v-if="header != '링크'" :key="index" scope="col">
                 {{ header }}
               </th>
             </template>
             <template v-for="(header, index) in headers" v-else>
-              <th v-if="index != 5" :key="index" scope="col">
+              <th v-if="header != '링크'" :key="index" scope="col">
                 {{ header }}
               </th>
             </template>
@@ -162,7 +174,7 @@
                 :headers="headers"
                 :row="row"
               >
-                <template #prepend_mobile>
+                <!-- <template #prepend_mobile>
                   <q-icon
                     class="bookmark_icon cursor-pointer"
                     :name="
@@ -185,39 +197,27 @@
                       @click="bookmark_place(row)"
                     />
                   </td>
-                </template>
+                </template> -->
               </PlaceItem>
             </tr>
           </tbody>
         </template>
       </table>
-      <iframe
-        id="subscribe"
-        width="100%"
-        height="400"
-        src="https://e8e49645.sibforms.com/serve/MUIFAB6Bk867wxGIV0wuGdv3GtG105QAZrcnSiS7nG155U2fzrMuLelFRFwdwEE2d3E4k-wXLiNtPU5ypSI2UFKbxBIs8zK2XF1U30Fn77tH08oJ7Tc380v9jrRHKcfgRb0Mp4JoxILlQDNE9hBxmmnyzPy6J7FuCNTse-COzvvqbAunRXQFPV4GMwd6Khdkr_ifGnZxIjqZ--64"
-        frameborder="0"
-        scrolling="auto"
-        allowfullscreen
-        style="
-          display: block;
-          margin-left: auto;
-          margin-right: auto;
-          max-width: 100%;
-        "
-      ></iframe>
+    </q-page-container>
+    <q-page-container v-else class="q-pb-xl">
+      <AddHome />
     </q-page-container>
   </q-layout>
 </template>
 <script>
-import ItemList from './views/ItemList.vue';
-import PlaceItem from './components/PlaceItem.vue';
+import PlaceItem from '@/components/PlaceItem.vue';
+import AddHome from '@/views/AddHome.vue';
 
 export default {
   name: 'App',
   components: {
     PlaceItem,
-    ItemList,
+    AddHome,
   },
   data() {
     return {
@@ -232,6 +232,30 @@ export default {
         //   label: '도서관교육',
         //   separator: false,
         // },
+        {
+          label: 'sns정보',
+          color: 'green-10',
+          icon: 'map',
+          separator: false,
+        },
+        {
+          color: 'grey-10',
+          label: '이달의행사',
+          icon: 'event',
+          separator: false,
+        },
+        {
+          color: 'blue-10',
+          icon: 'pool',
+          label: '물놀이',
+          separator: false,
+        },
+        {
+          color: 'brown-10',
+          icon: 'local_cafe',
+          label: '대형카페',
+          separator: false,
+        },
         {
           color: 'green-14',
           icon: 'place',
@@ -305,7 +329,11 @@ export default {
         });
       this.headers = values[0];
       this.rows = values.slice(1);
+      this.rows.sort((a, b) => {
+        return new Date(b[0]) - new Date(a[0]);
+      });
       this.filteredRows = this.rows;
+
       if (
         localStorage['kirang__bookmark_places_' + this.selected_menuItem.label]
       ) {
@@ -319,6 +347,8 @@ export default {
             return `{${el[0]}:${el[1]}`;
           }
         });
+      } else {
+        this.bookmark_places = [];
       }
       this.bookmark_places = Object.fromEntries(this.bookmark_places);
     }
@@ -363,11 +393,20 @@ export default {
       this.rows = values.slice(1);
       this.filteredRows = this.rows;
       this.filterRows();
+      const elmnt = document.querySelector('.q-page-container');
+      elmnt.scrollIntoView({
+        block: 'start',
+        inline: 'nearest',
+      });
     },
     bookmark_place(row) {
       this.bookmark_places[row[1]] = !this.bookmark_places[row[1]];
       localStorage['kirang__bookmark_places_' + this.selected_menuItem.label] =
         JSON.stringify(this.bookmark_places);
+    },
+    showMessenger() {
+      // eslint-disable-next-line no-undef
+      ChannelIO('showMessenger');
     },
     filterRows() {
       const searchText = this.searchText;
