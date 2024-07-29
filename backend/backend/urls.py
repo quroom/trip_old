@@ -20,6 +20,9 @@ from ninja import NinjaAPI
 
 from .views import index
 
+from django.conf import settings
+from django.conf.urls.static import static
+
 api = NinjaAPI()
 api.add_router("/items/", items_router)
 
@@ -28,8 +31,6 @@ urlpatterns = [
     path("api/", api.urls),
 ]
 
-from django.conf import settings
-from django.conf.urls.static import static
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

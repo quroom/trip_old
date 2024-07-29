@@ -1,11 +1,10 @@
 from datetime import datetime
 from typing import List
 
-from django.utils import timezone
 from ninja import ModelSchema, Router
 from ninja.pagination import PageNumberPagination, paginate
 
-from .models import *
+from .models import LibraryCultureItem, LibraryItem
 
 router = Router()
 
