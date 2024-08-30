@@ -18,7 +18,7 @@ const props = defineProps({
     required: true,
   },
 });
-const active = ref(true);
+const active = ref(false);
 const link_index = props.headers.findIndex((el) => el === '링크');
 console.log(link_index);
 </script>
@@ -56,6 +56,7 @@ console.log(link_index);
       </a>
       <span v-else> {{ `(${row[0]})${row[1]}` }} </span>
     </td>
+
     <template v-if="label == '키즈문화'">
       <td>
         {{ row[1] }}
@@ -69,6 +70,7 @@ console.log(link_index);
         {{ row[index] ? row[index] : '-' }}
       </td>
     </template>
+
     <template v-else-if="label == '보드게임'">
       <td
         v-for="(el, index) in row"
@@ -79,10 +81,10 @@ console.log(link_index);
         {{ row[index] }}
       </td>
     </template>
-    <template v-else>
+    <template v-else-if="label == 'sns정보'">
       <td
         v-for="(el, index) in row"
-        v-show="active && index != link_index"
+        v-show="active || index < 5"
         :key="index"
         :data-label="headers[index]"
       >
@@ -97,16 +99,36 @@ console.log(link_index);
         <a v-else-if="row[index]" :href="row[index]" target="_blank">링크</a>
         <span v-else>-</span>
       </td>
-      <a
-        v-if="label != '유아숲' && row.length > 2"
-        href="#"
-        @click="active = !active"
+
+      <td>
+        <a href="#" @click="active = !active">
+          <div v-show="!active" class="down-Arrow text-center">&#9660;</div>
+          <div v-show="active" class="up-Arrow text-center">&#9650;</div>
+        </a>
+      </td>
+    </template>
+
+    <template v-else>
+      <td
+        v-for="(el, index) in row"
+        v-show="index != link_index"
+        :key="index"
+        :data-label="headers[index]"
       >
-        <div v-show="!active" class="down-Arrow text-center">&#9660;</div>
-        <div v-show="active" class="up-Arrow text-center">&#9650;</div>
-      </a>
+        <span v-if="headers[index] == '작성일'">
+          {{ row[index] ? new Date(row[index]).toLocaleDateString() : '-' }}
+        </span>
+        <span
+          v-else-if="headers[index] && headers[index].indexOf('링크') == -1"
+        >
+          {{ row[index] ? row[index] : '-' }}
+        </span>
+        <a v-else-if="row[index]" :href="row[index]" target="_blank">링크</a>
+        <span v-else>-</span>
+      </td>
     </template>
   </template>
+
   <template v-else>
     <slot name="prepend"></slot>
     <template v-if="label == '키즈문화'">
@@ -126,6 +148,7 @@ console.log(link_index);
         </td>
       </template>
     </template>
+
     <template v-else-if="label == '보드게임'">
       <td :data-label="headers[0]">
         <a v-if="row[4]" :href="row[4]" target="_blank">
@@ -143,6 +166,7 @@ console.log(link_index);
         </td>
       </template>
     </template>
+
     <template v-else-if="label == 'sns정보'">
       <template v-for="(header, index) in headers" :key="index">
         <td :data-label="header">
@@ -157,6 +181,7 @@ console.log(link_index);
         </td>
       </template>
     </template>
+
     <template v-else>
       <td :data-label="headers[0]">
         {{ row[0] }}

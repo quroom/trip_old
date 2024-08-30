@@ -239,12 +239,6 @@ export default {
           separator: false,
         },
         {
-          color: 'grey-10',
-          label: '이달의행사',
-          icon: 'event',
-          separator: false,
-        },
-        {
           color: 'blue-10',
           icon: 'pool',
           label: '물놀이',
@@ -391,6 +385,9 @@ export default {
       });
       this.headers = values[0];
       this.rows = values.slice(1);
+      this.rows.sort((a, b) => {
+        return new Date(b[0]) - new Date(a[0]);
+      });
       this.filteredRows = this.rows;
       this.filterRows();
       const elmnt = document.querySelector('.q-page-container');
